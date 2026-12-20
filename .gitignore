@@ -1,0 +1,30 @@
+# 模型权重与构建产物（engine 与具体 GPU + TensorRT 版本绑定，不入库）
+*.onnx
+*.engine
+*.pt
+*.pth
+*.plan
+
+# 录制与数据集
+*.avi
+*.mp4
+*.bag
+dataset_raw/
+frames/
+car_backup/
+
+# 日志
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+envs/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

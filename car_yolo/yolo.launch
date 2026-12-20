@@ -1,0 +1,18 @@
+<launch>
+  <!-- YOLOv8 ONNX 检测节点：订阅相机图像，发布画框图 + darknet_ros_msgs 检测框 -->
+  <arg name="weights" default="$(env HOME)/yolo/yolov8n_480x640.onnx"/>
+  <arg name="engine"  default="$(env HOME)/yolo/yolov8n_480x640_fp16.engine"/>  <!-- 留空 engine:="" 则回落到 ONNX CPU -->
+  <arg name="image"   default="/camera/rgb/image_raw"/>
+  <arg name="out"     default="/yolo/image_raw"/>
+  <arg name="boxes"   default="/darknet_ros/bounding_boxes"/>
+  <arg name="conf"    default="0.25"/>
+  <arg name="rviz"    default="true"/>
+  <arg name="http"    default="0"/>   <!-- 0 = 关闭内置 MJPEG 网页，纯 ROS 输出 -->
+
+  <node name="yolov8_onnx" pkg="yolo_v8" type="yolo_node.py" output="screen"
+        args="--weights $(arg weights) --engine $(arg engine) --topic $(arg image)
+              --out-topic $(arg out) --bbox-topic $(arg boxes) --conf $(arg conf) --http $(arg http)"/>
+
+  <node if="$(arg rviz)" name="rviz" pkg="rviz" type="rviz" output="screen"
+        args="-d $(env HOME)/yolo/yolo.rviz"/>
+</launch>

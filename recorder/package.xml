@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>video_recorder</name>
+  <version>1.0.0</version>
+  <description>把相机图像稳定落盘成视频，用于制作 YOLO 数据集</description>
+  <maintainer email="wheeltec@todo.todo">wheeltec</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>rospy</build_depend>
+  <build_depend>sensor_msgs</build_depend>
+  <build_depend>cv_bridge</build_depend>
+
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+
+  <export/>
+</package>

@@ -1,0 +1,22 @@
+<launch>
+  <!-- 用法:
+       roslaunch video_recorder record.launch                       # 录 10 分钟到 ~/dataset_raw
+       roslaunch video_recorder record.launch duration:=120          # 先录 2 分钟试水
+       roslaunch video_recorder record.launch out:=/media/wheeltec/USB/dataset_raw
+  -->
+  <arg name="topic"    default="/camera/rgb/image_raw"/>
+  <arg name="out"      default="$(env HOME)/dataset_raw"/>
+  <arg name="name"     default=""/>
+  <arg name="duration" default="600"/>
+  <arg name="seg_sec"  default="60"/>
+  <arg name="fps"      default="30"/>
+  <arg name="fourcc"   default="MJPG"/>
+  <arg name="queue"    default="60"/>
+  <arg name="min_free_mb" default="500"/>
+
+  <node name="video_recorder" pkg="video_recorder" type="video_recorder_node.py"
+        output="screen" required="true"
+        args="--topic $(arg topic) --out $(arg out) --name '$(arg name)'
+              --duration $(arg duration) --seg-sec $(arg seg_sec) --fps $(arg fps)
+              --fourcc $(arg fourcc) --queue $(arg queue) --min-free-mb $(arg min_free_mb)"/>
+</launch>
